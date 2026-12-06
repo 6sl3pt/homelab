@@ -57,3 +57,18 @@ spec:
     - group: ''
       kind: Service
       name: authelia
+---
+apiVersion: gateway.networking.k8s.io/v1beta1
+kind: ReferenceGrant
+metadata:
+  name: allow-zigbee2mqtt-ext-authz
+  namespace: authelia
+spec:
+  from:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      namespace: zigbee2mqtt
+  to:
+    - group: ''
+      kind: Service
+      name: authelia
